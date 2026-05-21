@@ -1,0 +1,4 @@
+name: Project Kickoff
+tagline: Bootstrap project working directories
+default_prompt: Use $project-kickoff to scaffold a new project working directory with consistent structure.
+model_invocation: implicit
