@@ -16,7 +16,8 @@ Bootstrap a new project working directory with a consistent structure that suppo
 |------|---------|
 | `OVERVIEW.md` | Single source of truth — goals, stakeholders, timelines, key facts |
 | `LOG.md` | Chronological activity journal, append-only |
-| `CLAUDE.md` | Operational rules and boundaries for agents working in this directory |
+| `AGENTS.md` | Operational rules and boundaries for agents working in this directory |
+| `CLAUDE.md` | Thin pointer to `AGENTS.md` — keeps setup agent-agnostic |
 | `temp/README.md` | Scratch directory with a README explaining its purpose |
 
 ## Workflow
@@ -56,11 +57,19 @@ Create the activity log with today's date and a first entry:
 - Project kickoff — overview document created
 ```
 
-### Step 5 — Write CLAUDE.md
+### Step 5 — Write AGENTS.md and CLAUDE.md
 
-Write the operational rules file using the template in [claude-md-template.md](references/claude-md-template.md). This file tells agents **how to behave** while working in this directory. It references OVERVIEW.md but never duplicates its content.
+Write `AGENTS.md` using the template in [claude-md-template.md](references/claude-md-template.md). This is the canonical operational rules file — it tells agents **how to behave** while working in this directory. It references OVERVIEW.md but never duplicates its content.
 
-If the project context suggests any project-specific rules beyond the defaults (e.g., "all deliverables must be .docx format", "never push to production"), add them.
+If the project context suggests any project-specific rules beyond the defaults (e.g., "all deliverables must be .docx format", "never push to production"), add them to AGENTS.md.
+
+Then write a minimal `CLAUDE.md` that simply points to AGENTS.md:
+
+```markdown
+See `AGENTS.md` for project instructions.
+```
+
+This keeps the operational rules agent-agnostic — Cursor, Copilot, and other tools can read AGENTS.md directly, and Claude picks it up via its own config file.
 
 ### Step 6 — Create temp/
 
@@ -74,6 +83,8 @@ Summarize what was created and confirm the user is satisfied with the setup.
 
 **OVERVIEW.md** holds all project knowledge — goals, status, stakeholders, timelines, specs, key files, decisions. Think: "everything needed to **understand** this project."
 
-**CLAUDE.md** holds all operational rules — scope boundaries, file conventions, workflow rules, behavioral guardrails. Think: "everything needed to **behave correctly** while working on this project."
+**AGENTS.md** holds all operational rules — scope boundaries, file conventions, workflow rules, behavioral guardrails. Think: "everything needed to **behave correctly** while working on this project." This file is agent-agnostic and readable by any tool.
 
-CLAUDE.md references OVERVIEW.md but never duplicates it. If you need to know *what*, read the overview. If you need to know *how to act*, read CLAUDE.md.
+**CLAUDE.md** is a thin pointer to AGENTS.md. It exists so Claude Code picks up the rules via its native config file, but it contains no content of its own.
+
+AGENTS.md references OVERVIEW.md but never duplicates it. If you need to know *what*, read the overview. If you need to know *how to act*, read AGENTS.md.

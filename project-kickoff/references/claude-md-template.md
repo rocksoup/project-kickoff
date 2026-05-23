@@ -1,11 +1,11 @@
-# CLAUDE.md Template
+# AGENTS.md Template
 
-Use this as the base template for every project's CLAUDE.md file. Include the default operational rules, then add project-specific rules if the context warrants them.
+Use this as the base template for every project's AGENTS.md file. Include the default operational rules, then add project-specific rules if the context warrants them.
 
 ## Default template
 
 ```markdown
-# Claude Instructions
+# Agent Instructions
 
 ## Project Context
 Read `OVERVIEW.md` for full project background, goals, stakeholders, and key facts.
@@ -28,6 +28,16 @@ Read `LOG.md` for chronological activity history.
 - Ask before taking actions that are difficult to reverse.
 - Create follow-up notes for out-of-scope discoveries instead of silently expanding scope.
 ```
+
+## CLAUDE.md template
+
+After writing AGENTS.md, always create a minimal CLAUDE.md that simply points to it:
+
+```markdown
+See `AGENTS.md` for project instructions.
+```
+
+This keeps operational rules in a neutral, agent-agnostic file while still giving Claude Code a native entry point.
 
 ## When to add project-specific rules
 
@@ -62,7 +72,7 @@ Add rules beyond the defaults when the project context suggests them. Examples:
 - All API calls must use the v3 endpoint format documented in `openapi-v3.yaml`.
 ```
 
-## Rules for writing CLAUDE.md
+## Rules for writing AGENTS.md
 
 1. **Never duplicate OVERVIEW.md content.** Point to it, don't copy from it.
 2. **Keep it under 200 lines.** This is loaded into every session — concise rules get followed, verbose ones get ignored.
