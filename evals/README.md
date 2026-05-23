@@ -20,11 +20,11 @@ A poor overview:
 - Restates the artifacts without synthesis
 - Uses vague language ("making progress", "various stakeholders")
 - Misses key facts that were available in the artifacts
-- Includes information that belongs in CLAUDE.md (operational rules)
+- Includes information that belongs in AGENTS.md (operational rules)
 
-## CLAUDE.md quality
+## AGENTS.md quality
 
-A good CLAUDE.md:
+A good AGENTS.md:
 
 - [ ] Contains the default operational rules (scope, temp/, log)
 - [ ] References OVERVIEW.md without duplicating its content
@@ -32,7 +32,11 @@ A good CLAUDE.md:
 - [ ] Is under 200 lines
 - [ ] Uses specific, verifiable language
 
-A poor CLAUDE.md:
+A good CLAUDE.md:
+
+- [ ] Is a single line pointing to AGENTS.md
+
+A poor AGENTS.md:
 
 - Copies stakeholder names, goals, or timelines from the overview
 - Includes rules that don't prevent any real problem
@@ -49,7 +53,7 @@ A good interview:
 
 ## Scaffold quality
 
-- [ ] All four outputs created (OVERVIEW.md, LOG.md, CLAUDE.md, temp/README.md)
+- [ ] All five outputs created (OVERVIEW.md, LOG.md, AGENTS.md, CLAUDE.md, temp/README.md)
 - [ ] LOG.md has correct date and first entry
 - [ ] temp/README.md explains the directory's purpose
 - [ ] No files created outside the project directory

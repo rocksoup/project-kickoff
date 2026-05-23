@@ -10,7 +10,8 @@ When you start a new project or initiative, you often have a pile of scattered a
 |------|---------|
 | `OVERVIEW.md` | Single source of truth — goals, stakeholders, timelines, key facts |
 | `LOG.md` | Chronological activity journal, append-only |
-| `CLAUDE.md` | Operational rules and boundaries for agents working in this directory |
+| `AGENTS.md` | Operational rules and boundaries for agents working in this directory |
+| `CLAUDE.md` | Thin pointer to `AGENTS.md` — gives Claude Code a native entry point |
 | `temp/README.md` | Scratch directory for intermediate work products |
 
 ## How it works
@@ -18,9 +19,9 @@ When you start a new project or initiative, you often have a pile of scattered a
 1. **Scan** — reads everything in the current directory (documents, screenshots, PDFs, emails, whatever you've dropped in)
 2. **Interview** — asks 3–5 targeted questions to fill gaps the artifacts don't cover
 3. **Write** — generates OVERVIEW.md and reads it back for your approval
-4. **Scaffold** — creates LOG.md, CLAUDE.md, and temp/ with sensible defaults
+4. **Scaffold** — creates LOG.md, AGENTS.md, CLAUDE.md, and temp/ with sensible defaults
 
-The key design principle: **OVERVIEW.md holds what the project is. CLAUDE.md holds how to work on it.** They reference each other but never duplicate content.
+The key design principle: **OVERVIEW.md holds what the project is. AGENTS.md holds how to work on it.** They reference each other but never duplicate content. CLAUDE.md is a one-liner that points to AGENTS.md, keeping the operational rules agent-agnostic.
 
 ## Pairs with project-briefing
 
@@ -81,7 +82,7 @@ project-kickoff/
     │   └── openai.yaml                # OpenAI/Codex agent config
     └── references/
         ├── overview-examples.md       # Example OVERVIEW.md files
-        ├── claude-md-template.md      # CLAUDE.md template and guidance
+        ├── claude-md-template.md      # AGENTS.md template and guidance
         └── log-template.md            # LOG.md template and conventions
 ```
 
@@ -89,7 +90,7 @@ project-kickoff/
 
 - **Agent-agnostic** — works with any capable AI coding agent, not locked to a single platform
 - **Consistent structure** — every project gets the same foundation, reducing startup friction
-- **Separation of concerns** — project knowledge (OVERVIEW.md) and operational rules (CLAUDE.md) live in separate files with clear boundaries
+- **Separation of concerns** — project knowledge (OVERVIEW.md) and operational rules (AGENTS.md) live in separate files with clear boundaries
 - **Scan-first** — the skill works with whatever you've already collected, not a blank slate
 - **Concise by default** — generated files are practical and focused, not padded with boilerplate
 

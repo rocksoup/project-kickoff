@@ -5,8 +5,8 @@ This repository is a shared resource for bootstrapping project working directori
 ## Principles
 
 - **Keep the installed skill agent-agnostic.** Instructions should work with any capable AI coding agent, not just one platform.
-- **Preserve the file structure convention** (OVERVIEW.md, LOG.md, CLAUDE.md, temp/) unless there is a strong reason to change it.
-- **Maintain separation of concerns.** OVERVIEW.md holds project knowledge. CLAUDE.md holds operational rules. Don't blur the boundary.
+- **Preserve the file structure convention** (OVERVIEW.md, LOG.md, AGENTS.md, CLAUDE.md, temp/) unless there is a strong reason to change it.
+- **Maintain separation of concerns.** OVERVIEW.md holds project knowledge. AGENTS.md holds operational rules. CLAUDE.md is a pointer to AGENTS.md. Don't blur the boundary.
 - **Prefer generic patterns over project-specific special cases.** The skill should work for a marketing project, a software build, a design initiative, or a research effort.
 
 ## Where to make changes
@@ -28,7 +28,7 @@ New examples in `references/overview-examples.md` should:
 - Demonstrate the required sections (What, Status, Goals, Stakeholders, Key facts)
 - Show how optional sections flex for different project types
 
-## Adding CLAUDE.md rules
+## Adding AGENTS.md rules
 
 New rule examples in `references/claude-md-template.md` should:
 
@@ -42,5 +42,5 @@ Each change should improve the skill's ability to:
 
 - Produce useful OVERVIEW.md files from varied artifact types
 - Ask the right interview questions (targeted, not redundant with artifacts)
-- Generate CLAUDE.md rules that agents actually follow
+- Generate AGENTS.md rules that agents actually follow
 - Work across different project types (technical, creative, operational)
